@@ -5,23 +5,36 @@
 {% block og_description %}Get in touch with Tushar (TushN101) for security discussions, collaboration, questions, or feedback on technical writeups.{% endblock %}
 
 {% block content %}
-<h1>Contact</h1>
-<p>You can reach me directly via email below.</p>
+<header class="page-hero">
+    <div class="page-eyebrow">
+        <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#Email"></use></svg>
+        <span>Reach Out</span>
+    </div>
+    <h1>Contact</h1>
+    <p class="page-lead">
+        Have a question, feedback on a post, or want to connect? You can reach me directly via email below.
+    </p>
+</header>
 
-<p>
-    Have a question, feedback on a post, or want to connect? Use the button below to reveal my email address.
-</p>
-
-<fieldset>
-    <legend>Email</legend>
+<section class="contact-card" aria-labelledby="email-card-heading">
+    <div class="contact-card-head" id="email-card-heading">
+        <svg class="cds-icon cds-icon-lg icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#Mailbox"></use></svg>
+        <span>Direct Email</span>
+    </div>
     {% if email_revealed %}
-    <p><strong>Address:</strong> <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
-    <p class="muted">Displayed via explicit form submission to deter passive crawlers.</p>
+    <div class="contact-email-box">
+        <svg class="cds-icon" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#CheckCircle"></use></svg>
+        <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+    </div>
+    <p class="contact-hint">Displayed via explicit form submission to deter passive crawlers.</p>
     {% else %}
     <form method="post" action="/contact">
-        <button type="submit" class="primary-btn">Reveal email address</button>
+        <button type="submit" class="btn btn-primary btn-lg">
+            <svg class="cds-icon" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#Eye"></use></svg>
+            <span>Reveal email address</span>
+        </button>
     </form>
-    <p class="muted">Email is hidden on initial page load to protect against automated harvesters (works without JavaScript).</p>
+    <p class="contact-hint">Email is hidden on initial page load to protect against automated harvesters (works without JavaScript).</p>
     {% endif %}
-</fieldset>
+</section>
 {% endblock %}

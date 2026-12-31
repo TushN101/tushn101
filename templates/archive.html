@@ -4,72 +4,109 @@
 {% block og_title %}{% if active_topic %}{{ active_topic.label }} — Writing Archive — TushN101{% else %}Writing Archive — TushN101{% endif %}{% endblock %}
 {% block og_description %}{% if active_topic %}{{ active_topic.description }}{% else %}Complete chronological archive of technical writeups, security research, and engineering guides by Tushar (TushN101).{% endif %}{% endblock %}
 
+{% set topic_icons = {
+    'api': 'Globe',
+    'disclosure': 'WarningShield',
+    'crypto': 'LockShield',
+    'network': 'Connectors',
+    'mobile': 'MobilePhone',
+    'devops': 'CommandLine'
+} %}
+
 {% block content %}
 <div itemscope itemtype="https://schema.org/CollectionPage">
-<h1 itemprop="name">{% if active_topic %}{{ active_topic.label }}{% else %}Writing Archive{% endif %}</h1>
-<p itemprop="description">
-    {% if active_topic %}
-        {{ active_topic.description }} ({{ filtered_count }} post{% if filtered_count != 1 %}s{% endif %})
-    {% else %}
-        All {{ total_posts }} technical notes, security writeups, and engineering guides in chronological order.
-    {% endif %}
-</p>
+    <header class="page-hero">
+        <div class="page-eyebrow">
+            <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#Archive"></use></svg>
+            <span>Archive</span>
+        </div>
+        <h1 itemprop="name">{% if active_topic %}{{ active_topic.label }}{% else %}Writing Archive{% endif %}</h1>
+        <p class="page-lead" itemprop="description">
+            {% if active_topic %}
+                {{ active_topic.description }} ({{ filtered_count }} post{% if filtered_count != 1 %}s{% endif %})
+            {% else %}
+                All {{ total_posts }} technical notes, security writeups, and engineering guides in chronological order.
+            {% endif %}
+        </p>
+    </header>
 
-<fieldset>
-    <legend>Filter by Topic</legend>
-    <nav class="topic-links" aria-label="Filter posts by topic">
-        {% if not active_topic %}<strong>[All ({{ total_posts }})]</strong>{% else %}<a href="/posts">All ({{ total_posts }})</a>{% endif %}
+    <nav class="filter-bar" aria-label="Filter posts by topic">
+        <a class="filter-pill" href="/posts"{% if not active_topic %} aria-current="true"{% endif %}>
+            <span>All</span>
+            <span class="badge-count">{{ total_posts }}</span>
+        </a>
         {% for topic, count in topic_counts %}
-        <span class="muted" aria-hidden="true">|</span>
-        {% if active_topic and active_topic.slug == topic.slug %}<strong>[{{ topic.label }} ({{ count }})]</strong>{% else %}<a href="/posts?topic={{ topic.slug }}">{{ topic.label }} ({{ count }})</a>{% endif %}
+        <a class="filter-pill" href="/posts?topic={{ topic.slug }}"{% if active_topic and active_topic.slug == topic.slug %} aria-current="true"{% endif %}>
+            {% if topic.slug in topic_icons %}
+            <svg class="cds-icon cds-icon-sm" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#{{ topic_icons[topic.slug] }}"></use></svg>
+            {% endif %}
+            <span>{{ topic.label }}</span>
+            <span class="badge-count">{{ count }}</span>
+        </a>
         {% endfor %}
     </nav>
-</fieldset>
 
-{% if grouped_posts|length > 1 %}
-<p>
-    <strong>Jump to year:</strong>
-    {% for year, _ in grouped_posts %}
-    <a href="#y{{ year }}">{{ year }}</a>{% if not loop.last %} | {% endif %}
-    {% endfor %}
-</p>
-{% endif %}
+    {% if grouped_posts|length > 1 %}
+    <div class="year-jump">
+        <span>Jump to year:</span>
+        {% for year, _ in grouped_posts %}
+        <a class="year-chip" href="#y{{ year }}">{{ year }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
 
-{% if grouped_posts %}
-    {% for year, year_posts in grouped_posts %}
-    <section aria-labelledby="y{{ year }}">
-        <h2 id="y{{ year }}">{{ year }}</h2>
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th scope="col" class="col-date">Date</th>
-                    <th scope="col">Post</th>
-                    <th scope="col" class="col-topic">Topic</th>
-                    <th scope="col" class="col-time">Length</th>
-                    <th scope="col" class="col-action">Open</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for post in year_posts %}
-                <tr data-post-id="{{ post.id }}" data-category="{{ post.category }}">
-                    <td class="col-date"><time datetime="{{ post.date_iso }}">{{ post.date_iso }}</time></td>
-                    <td class="cell-main">
-                        <a href="/posts/{{ post.id }}"><strong>{{ post.title }}</strong></a>{% if post.featured %} <span class="muted">[Featured]</span>{% endif %}
-                        <div class="row-summary">{{ post.summary }}</div>
-                    </td>
-                    <td class="col-topic">
-                        <a href="/posts?topic={{ post.category }}">{{ topics[post.category].label if post.category in topics else post.tag }}</a>
-                    </td>
-                    <td class="col-time">{{ post.read_time }}</td>
-                    <td class="col-action"><a href="/posts/{{ post.id }}">Read post →</a></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </section>
-    {% endfor %}
-{% else %}
-    <p>No posts found in this topic yet. <a href="/posts">View all posts</a>.</p>
-{% endif %}
+    {% if grouped_posts %}
+        {% for year, year_posts in grouped_posts %}
+        <section class="section-block" aria-labelledby="y{{ year }}">
+            <div class="section-head">
+                <div class="section-title">
+                    <h2 id="y{{ year }}">{{ year }}</h2>
+                    <span class="section-count">{{ year_posts|length }}</span>
+                </div>
+            </div>
+            <div class="table-card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-date">Date</th>
+                            <th scope="col">Post</th>
+                            <th scope="col" class="col-topic">Topic</th>
+                            <th scope="col" class="col-time">Length</th>
+                            <th scope="col" class="col-action">Open</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in year_posts %}
+                        <tr data-post-id="{{ post.id }}" data-category="{{ post.category }}">
+                            <td class="col-date"><time datetime="{{ post.date_iso }}">{{ post.date_iso }}</time></td>
+                            <td class="cell-main">
+                                <div class="post-title-row">
+                                    <a class="post-title-link" href="/posts/{{ post.id }}">{{ post.title }}</a>
+                                    {% if post.featured %}<span class="cds-badge badge-featured">Featured</span>{% endif %}
+                                </div>
+                                <div class="row-summary">{{ post.summary }}</div>
+                            </td>
+                            <td class="col-topic">
+                                <a class="cds-badge topic-{{ post.category }}" href="/posts?topic={{ post.category }}">
+                                    {% if post.category in topic_icons %}
+                                    <svg class="cds-icon" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#{{ topic_icons[post.category] }}"></use></svg>
+                                    {% endif %}
+                                    <span>{{ topics[post.category].label if post.category in topics else post.tag }}</span>
+                                </a>
+                            </td>
+                            <td class="col-time">{{ post.read_time }}</td>
+                            <td class="col-action"><a class="row-read-link" href="/posts/{{ post.id }}">Read →</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {% endfor %}
+    {% else %}
+        <div class="section-block empty-state">
+            <p>No posts found in this topic yet. <a class="prose-link" href="/posts">View all posts</a>.</p>
+        </div>
+    {% endif %}
 </div>
 {% endblock %}

@@ -35,26 +35,66 @@
 </script>
 {% endblock %}
 
+{% set topic_icons = {
+    'api': 'Globe',
+    'disclosure': 'WarningShield',
+    'crypto': 'LockShield',
+    'network': 'Connectors',
+    'mobile': 'MobilePhone',
+    'devops': 'CommandLine'
+} %}
+
 {% block content %}
-<article data-post-id="{{ post.id }}" data-category="{{ post.category }}" itemscope itemtype="https://schema.org/BlogPosting">
-    <nav aria-label="Breadcrumb">
-        <a href="/">Home</a>{% if topic %} / <a href="/posts?topic={{ topic.slug }}">{{ topic.label }}</a>{% endif %} / Post #{{ post.id }}
+<article class="article-shell" data-post-id="{{ post.id }}" data-category="{{ post.category }}" itemscope itemtype="https://schema.org/BlogPosting">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        {% if topic %}
+        <a href="/posts?topic={{ topic.slug }}">{{ topic.label }}</a>
+        <span aria-hidden="true">/</span>
+        {% endif %}
+        <span class="mono">Post #{{ post.id }}</span>
     </nav>
 
-    <header>
+    <header class="article-header">
         <h1 itemprop="headline">{{ post.title }}</h1>
-        <p>
-            <strong>Author:</strong> <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Tushar (TushN101)</span></span> |
-            <strong>Published:</strong> <time datetime="{{ post.date_iso }}" itemprop="datePublished">{{ post.date_display }}</time> |
-            <strong>Topic:</strong> {% if topic %}<a href="/posts?topic={{ topic.slug }}" itemprop="articleSection">{{ topic.label }}</a>{% else %}{{ post.tag }}{% endif %} |
-            <strong>Length:</strong> {{ post.read_time }}{% if post.featured %} | <strong>[Featured]</strong>{% endif %}
-        </p>
-        <p class="article-deck" itemprop="description"><em>{{ post.summary }}</em></p>
+        <div class="article-meta">
+            {% if topic %}
+            <a class="cds-badge topic-{{ topic.slug }}" href="/posts?topic={{ topic.slug }}" itemprop="articleSection">
+                {% if topic.slug in topic_icons %}
+                <svg class="cds-icon" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#{{ topic_icons[topic.slug] }}"></use></svg>
+                {% endif %}
+                <span>{{ topic.label }}</span>
+            </a>
+            {% else %}
+            <span class="cds-badge">{{ post.tag }}</span>
+            {% endif %}
+            {% if post.featured %}<span class="cds-badge badge-featured">Featured</span>{% endif %}
+            <span class="meta-item" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#User"></use></svg>
+                <span itemprop="name">Tushar (TushN101)</span>
+            </span>
+            <span class="meta-item">
+                <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#Calendar"></use></svg>
+                <time datetime="{{ post.date_iso }}" itemprop="datePublished">{{ post.date_display }}</time>
+            </span>
+            <span class="meta-item mono">
+                <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#Clock"></use></svg>
+                <span>{{ post.read_time }}</span>
+            </span>
+        </div>
+        <p class="article-deck" itemprop="description">{{ post.summary }}</p>
     </header>
 
     {% if post.toc %}
-    <details>
-        <summary>Table of contents</summary>
+    <details class="toc-card">
+        <summary>
+            <span class="toc-summary-label">
+                <svg class="cds-icon icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#ListNumbered"></use></svg>
+                <span>Table of contents</span>
+            </span>
+            <span class="toc-chevron" aria-hidden="true">›</span>
+        </summary>
         <ol>
             {% for anchor, heading in post.toc %}
             <li><a href="#{{ anchor }}">{{ heading }}</a></li>
@@ -71,31 +111,34 @@
 
     <hr>
 
-    <nav aria-label="Post navigation">
-        <table class="nav-table">
-            <tbody>
-                {% if newer_post %}
-                <tr>
-                    <th scope="row" class="col-topic">Newer post</th>
-                    <td><a href="/posts/{{ newer_post.id }}" rel="next">{{ newer_post.title }}</a> <span class="muted">({{ newer_post.date_iso }})</span></td>
-                </tr>
-                {% endif %}
-                {% if older_post %}
-                <tr>
-                    <th scope="row" class="col-topic">Older post</th>
-                    <td><a href="/posts/{{ older_post.id }}" rel="prev">{{ older_post.title }}</a> <span class="muted">({{ older_post.date_iso }})</span></td>
-                </tr>
-                {% endif %}
-                <tr>
-                    <th scope="row" class="col-topic">Browse</th>
-                    <td>
-                        <a href="/">← All posts</a>
-                        {% if topic %} | <a href="/posts?topic={{ topic.slug }}">More in {{ topic.label }}</a>{% endif %}
-                        | <a href="#top">Back to top</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <nav class="post-nav" aria-label="Post navigation">
+        {% if newer_post or older_post %}
+        <div class="post-nav-grid">
+            {% if older_post %}
+            <a class="post-nav-card" href="/posts/{{ older_post.id }}" rel="prev">
+                <span class="post-nav-label">← Older post</span>
+                <span class="post-nav-title">{{ older_post.title }}</span>
+                <span class="post-nav-date">{{ older_post.date_iso }}</span>
+            </a>
+            {% else %}
+            <div></div>
+            {% endif %}
+            {% if newer_post %}
+            <a class="post-nav-card align-end" href="/posts/{{ newer_post.id }}" rel="next">
+                <span class="post-nav-label">Newer post →</span>
+                <span class="post-nav-title">{{ newer_post.title }}</span>
+                <span class="post-nav-date">{{ newer_post.date_iso }}</span>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        <div class="post-browse-bar">
+            <div class="post-browse-links">
+                <a href="/">← All posts</a>
+                {% if topic %}<a href="/posts?topic={{ topic.slug }}">More in {{ topic.label }}</a>{% endif %}
+            </div>
+            <a href="#top">Back to top ↑</a>
+        </div>
     </nav>
 </article>
 {% endblock %}

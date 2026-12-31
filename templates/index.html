@@ -1,58 +1,97 @@
 {% extends "base.html" %}
 {% block title %}TushN101 — Portfolio &amp; Technical Writing{% endblock %}
 
+{% set topic_icons = {
+    'api': 'Globe',
+    'disclosure': 'WarningShield',
+    'crypto': 'LockShield',
+    'network': 'Connectors',
+    'mobile': 'MobilePhone',
+    'devops': 'CommandLine'
+} %}
+
 {% block content %}
-<section aria-labelledby="intro-heading">
+<section class="page-hero" aria-labelledby="intro-heading">
+    <div class="page-eyebrow">
+        <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#BookText"></use></svg>
+        <span>Security Research &amp; Engineering Notes</span>
+    </div>
     <h1 id="intro-heading">Tushar (TushN101)</h1>
-    <p>Developer, systems builder, and security researcher — <a href="/about">about me</a>.</p>
+    <p class="page-lead">
+        Developer, systems builder, and security researcher writing about backend architecture,
+        observability pipelines, API security, and responsible disclosures.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="/posts">Browse archive</a>
+        <a class="btn btn-secondary" href="/about">About me</a>
+    </div>
 </section>
 
-<hr>
-
-<section aria-labelledby="writing-heading">
-    <h2 id="writing-heading">Recent Posts ({{ total_posts }})</h2>
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th scope="col" class="col-date">Date</th>
-                <th scope="col">Post</th>
-                <th scope="col" class="col-topic">Topic</th>
-                <th scope="col" class="col-time">Length</th>
-                <th scope="col" class="col-action">Open</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for post in posts %}
-            <tr data-post-id="{{ post.id }}" data-category="{{ post.category }}">
-                <td class="col-date"><time datetime="{{ post.date_iso }}">{{ post.date_iso }}</time></td>
-                <td class="cell-main">
-                    <a href="/posts/{{ post.id }}"><strong>{{ post.title }}</strong></a>{% if post.featured %} <span class="muted">[Featured]</span>{% endif %}
-                    <div class="row-summary">{{ post.summary }}</div>
-                </td>
-                <td class="col-topic">
-                    <a href="/posts?topic={{ post.category }}">{{ topics[post.category].label if post.category in topics else post.tag }}</a>
-                </td>
-                <td class="col-time">{{ post.read_time }}</td>
-                <td class="col-action"><a href="/posts/{{ post.id }}">Read post →</a></td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</section>
-
-<hr>
-
-<section aria-labelledby="topics-heading">
-    <h2 id="topics-heading">Topics</h2>
-    <fieldset>
-        <legend>Filter by Topic</legend>
-        <div class="topic-links">
-            <a href="/posts">All ({{ total_posts }})</a>
-            {% for topic, count in topic_counts %}
-            <span class="muted" aria-hidden="true">|</span>
-            <a href="/posts?topic={{ topic.slug }}">{{ topic.label }} ({{ count }})</a>
-            {% endfor %}
+<section class="section-block" aria-labelledby="writing-heading">
+    <div class="section-head">
+        <div class="section-title">
+            <h2 id="writing-heading">Recent Posts</h2>
+            <span class="section-count">{{ total_posts }}</span>
         </div>
-    </fieldset>
+        <a class="section-more" href="/posts">View by year →</a>
+    </div>
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="col-date">Date</th>
+                    <th scope="col">Post</th>
+                    <th scope="col" class="col-topic">Topic</th>
+                    <th scope="col" class="col-time">Length</th>
+                    <th scope="col" class="col-action">Open</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr data-post-id="{{ post.id }}" data-category="{{ post.category }}">
+                    <td class="col-date"><time datetime="{{ post.date_iso }}">{{ post.date_iso }}</time></td>
+                    <td class="cell-main">
+                        <div class="post-title-row">
+                            <a class="post-title-link" href="/posts/{{ post.id }}">{{ post.title }}</a>
+                            {% if post.featured %}<span class="cds-badge badge-featured">Featured</span>{% endif %}
+                        </div>
+                        <div class="row-summary">{{ post.summary }}</div>
+                    </td>
+                    <td class="col-topic">
+                        <a class="cds-badge topic-{{ post.category }}" href="/posts?topic={{ post.category }}">
+                            {% if post.category in topic_icons %}
+                            <svg class="cds-icon" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#{{ topic_icons[post.category] }}"></use></svg>
+                            {% endif %}
+                            <span>{{ topics[post.category].label if post.category in topics else post.tag }}</span>
+                        </a>
+                    </td>
+                    <td class="col-time">{{ post.read_time }}</td>
+                    <td class="col-action"><a class="row-read-link" href="/posts/{{ post.id }}">Read →</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section-block" aria-labelledby="topics-heading">
+    <div class="section-head">
+        <h2 id="topics-heading">Topics</h2>
+    </div>
+    <nav class="filter-bar" aria-label="Filter posts by topic">
+        <a class="filter-pill" href="/posts">
+            <span>All</span>
+            <span class="badge-count">{{ total_posts }}</span>
+        </a>
+        {% for topic, count in topic_counts %}
+        <a class="filter-pill" href="/posts?topic={{ topic.slug }}">
+            {% if topic.slug in topic_icons %}
+            <svg class="cds-icon cds-icon-sm icon-stone" aria-hidden="true"><use href="/static/claude-design/icons/glyphs.svg#{{ topic_icons[topic.slug] }}"></use></svg>
+            {% endif %}
+            <span>{{ topic.label }}</span>
+            <span class="badge-count">{{ count }}</span>
+        </a>
+        {% endfor %}
+    </nav>
 </section>
 {% endblock %}

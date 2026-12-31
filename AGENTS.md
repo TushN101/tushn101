@@ -7,7 +7,7 @@
 ## 1. Project Overview
 
 - **What this site is:** Personal portfolio and technical blog of **Tushar (`TushN101`)**, featuring technical deep dives, responsible vulnerability disclosures (including CERT-In reports), network/mobile/API/cryptography writeups, and systems/observability engineering guides.
-- **Design philosophy:** **Pure HTML-only aesthetic** — zero JavaScript, light mode only (`#ffffff` background), full-width native document layout (modest side padding, no narrow centered strip), full system **monospace** typography across UI and prose (zero webfont downloads), native HTML `<table>` / `<fieldset>` / `<details>` / `<hr>` structure, classic underlined hyperlinks, and scrape-friendly markup.
+- **Design philosophy:** **Claude Desktop Design System (CDS v1 — Live Skin v20.10192.1)** with **zero JavaScript** — calm neutral surfaces (`#f9f9f9`/`#ffffff` light, `#0b0b0b`/`#191919`/`#1f1f1f` dark via automatic OS `prefers-color-scheme`), hairline outer/inset rings, editorial font pairing (`anthropic-serif` headings, `anthropic-sans` UI/prose, `anthropic-mono` tabular data & Atom One Dark code blocks), `20×20` thin-stroke SVG icons (`glyphs.svg`), soft chromatic tint topic badges, fluid responsive layout (scales smoothly on zoom-out and mobile `320px+`), and scrape-friendly semantic HTML.
 - **Nature of the project:** **Continuously evolving.** New blog posts, topics, and improvements will be added over time.
 - **Runtime stack:**
   - **Backend:** Python `>=3.12` with **FastAPI** (`app.py`), typed post registry (`posts.py`), and **Starlette `Jinja2Templates`**.
@@ -30,12 +30,12 @@ Portfolio-tushn/
 ├── plan.md                  # HTML-first redesign design direction and implementation roadmap
 ├── .gitignore               # Ignores .venv/, __pycache__/, *.py[cod], .env, lowercase agents.md (AGENTS.md is tracked)
 ├── templates/
-│   ├── base.html            # Root HTML5 shell, SEO/OG/favicon links, inline Home/About/Contact nav, footer
-│   ├── index.html           # Home (/): single-liner intro, full Recent Posts table, Topics filter fieldset
-│   ├── archive.html         # Topic-filtered / year-grouped archive (/posts): server-side ?topic= filter
-│   ├── post_base.html       # Shared post layout: SEO/BlogPosting JSON-LD, rel=prev/next, breadcrumb, <details> TOC, nav table
-│   ├── about.html           # Bio, overview, writing focus areas, tools/stack table, links (/about)
-│   ├── contact.html         # Zero-JS anti-bot email reveal via GET/POST form (/contact)
+│   ├── base.html            # Root HTML5 shell, SEO/OG/favicon links, CDS token stylesheet, sticky frosted nav (Home/Archive/About/Contact), footer
+│   ├── index.html           # Home (/): editorial hero, Recent Posts table card with topic badges, Topics pill filter bar
+│   ├── archive.html         # Topic-filtered / year-grouped archive (/posts): server-side ?topic= filter pills
+│   ├── post_base.html       # Shared post layout: SEO/BlogPosting JSON-LD, rel=prev/next, breadcrumb, <details class="toc-card">, prev/next cards
+│   ├── about.html           # Bio, overview, focus card grid, tools/stack table card, CTAs (/about)
+│   ├── contact.html         # Zero-JS anti-bot email reveal card via GET/POST form (/contact)
 │   └── posts/
 │       ├── post1.html       # Government site debug-mode disclosure (CERT-In) + MP4 PoC video
 │       ├── post2.html       # College Wi-Fi MAC-based access control research + C++ PoC
@@ -46,8 +46,9 @@ Portfolio-tushn/
 │       ├── post7.html       # qobo.dev exposed master X-API-KEY writeup
 │       └── post8.html       # Full-stack observability with Prometheus, Node Exporter & Grafana
 └── static/
-    ├── styles/style.css     # Minimal HTML-preserving CSS: light mode, full monospace, full-width, mobile card-rows, print
-    ├── favicon.svg          # Monochrome TN SVG favicon
+    ├── claude-design/       # Copied CDS v1 assets: fonts/ (10 .woff2), icons/glyphs.svg (186 symbols), tokens/claude-design-tokens.css
+    ├── styles/style.css     # CDS v1 site stylesheet: automatic Light/Dark skin, optical weights, frosted header, cards, badges, code, print
+    ├── favicon.svg          # Light/dark-adaptive TN monogram SVG favicon
     ├── robots.txt           # Static crawler rules file served at /robots.txt
     ├── sitemap.xml          # Static XML sitemap served at /sitemap.xml (update whenever adding posts!)
     └── post1/, post2/, post3/, post5/, post6/, post7/, post8/
@@ -94,9 +95,9 @@ Portfolio-tushn/
 
 ## 4. Frontend & Scraper-Friendly Conventions (`templates/` & `static/`)
 
-- **Zero JavaScript:** Navigation (`Home | About | Contact`), topic filtering (`<a href="/posts?topic=...">`), collapsible TOC (`<details>`), and contact reveal (`POST /contact`) all work natively in HTML without JS. Do not add client-side JS.
-- **Light Mode & Full Monospace Typography:** `base.html` sets `<meta name="color-scheme" content="light">` and `static/styles/style.css` uses a light palette (`#ffffff` bg, `#111111` ink, `#0000ee` links) and system `--font-mono` everywhere with zero external or custom font files.
-- **Full-Width Document & Responsive Tables:** Content flows across the viewport (`padding: 18px clamp(14px, 3vw, 40px) 48px`) without narrow side margins. Listings use bordered HTML `<table>` elements (`.data-table` with `<th scope="col">`, `data-post-id`, `data-category`, explicit `Read post →` links). Below `700px`, `.data-table` rows convert into compact 2-column CSS grid blocks for clean mobile reading; figures, images, videos, and `<pre>` blocks stay constrained (`max-width: 100%`, `overflow-x: auto`).
+- **Zero JavaScript:** Navigation (`Home`, `Archive`, `About`, `Contact`), topic filtering (`<a href="/posts?topic=...">`), collapsible TOC (`<details>`), automatic Light/Dark mode (`@media (prefers-color-scheme: dark)`), and contact reveal (`POST /contact`) all work natively in HTML/CSS without JS. Do not add client-side JS.
+- **CDS v1 Tokens & Typography:** `base.html` loads `static/claude-design/tokens/claude-design-tokens.css` before `static/styles/style.css`, sets `<meta name="color-scheme" content="light dark">` and light/dark `theme-color` meta tags. Uses bundled `anthropic-serif` (headings/article deck), `anthropic-sans` (UI/prose), `anthropic-mono` (`tabular-nums` metadata, code, inline code), and Atom One Dark (`#282c34`) for `<pre>` blocks. Variable weights step down in dark mode (`360–560`) to prevent halation.
+- **Fluid Containers, Badges & Responsive Tables:** Header, main, articles, and footer span fluidly with proportional gutters (`--site-gutter: clamp(14px, 3vw, 48px)`) so content adapts cleanly when zooming out or on ultrawide displays without stranded center margins. Topic pills use soft CDS chromatic tints (`.cds-badge.topic-<slug>`) paired with `static/claude-design/icons/glyphs.svg` thin-stroke symbols. Listings use hairline `<table>` rows inside `.table-card` (`border-collapse: separate`) that convert into card-rows below `700px`; header/nav gracefully wrap below `480px`, long tokens wrap via `overflow-wrap: anywhere`, and figures hug media cleanly (`width: fit-content; max-width: 100%`) while `<pre>` blocks stay horizontally scrollable.
 - **Scraper-Friendly Markup:** Semantic HTML5 landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`), Schema.org microdata (`CollectionPage`, `BlogPosting`, `Person`) + JSON-LD, `<time datetime="YYYY-MM-DD">`, `rel="prev"` / `rel="next"` links on posts, static `/robots.txt` (`Allow: /`) and static `/sitemap.xml`, and `POST`-gated `/contact` form so `GET` crawlers only see clean content URLs.
 
 ---
