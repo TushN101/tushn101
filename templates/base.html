@@ -15,6 +15,12 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 
+    <!-- Preload critical above-the-fold fonts to prevent FOUT -->
+    <link rel="preload" href="{{ url_for('static', filename='claude-design/fonts/DefaultSans-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ url_for('static', filename='claude-design/fonts/DefaultSansDisplay-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ url_for('static', filename='claude-design/fonts/DefaultSerif-Roman-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ url_for('static', filename='claude-design/fonts/DefaultMono-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+
     <!-- Open Graph -->
     <meta property="og:site_name" content="TushN101">
     <meta property="og:type" content="{% block og_type %}{% if post %}article{% else %}website{% endif %}{% endblock %}">
@@ -56,9 +62,9 @@
 
     <header class="site-header">
         <div class="site-header-inner">
-            <a class="site-brand" href="/">
+            <a class="site-brand" href="/" aria-label="TushN101 Home">
                 <span class="brand-mark" aria-hidden="true">TN</span>
-                <span>TushN101</span>
+                <span class="site-brand-text">TushN101</span>
             </a>
             <nav class="site-nav" aria-label="Main navigation">
                 <a class="nav-link" href="/"{% if active_nav == 'home' %} aria-current="page"{% endif %}>Home</a>

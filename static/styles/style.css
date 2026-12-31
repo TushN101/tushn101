@@ -1409,25 +1409,50 @@ figcaption {
   }
 
   .site-header {
-    height: auto;
-    min-height: 48px;
+    position: static;
+    height: 48px;
   }
 
   .site-header-inner {
-    flex-wrap: wrap;
-    padding: 8px var(--site-gutter);
-    gap: 6px 10px;
+    flex-wrap: nowrap;
+    padding: 0 var(--site-gutter);
+    gap: 8px;
+  }
+
+  .site-brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+    gap: 6px;
+    font-size: 0.85rem;
+    padding: 3px 4px;
+    margin-left: -4px;
+  }
+
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+    border-radius: 5.5px;
   }
 
   .site-nav {
-    flex-wrap: wrap;
-    gap: 2px;
+    flex-wrap: nowrap;
+    gap: 1px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
+    flex-shrink: 0;
+    white-space: nowrap;
     height: 28px;
-    padding: 0 8px;
-    font-size: 13px;
+    padding: 0 6px;
+    font-size: 12.5px;
   }
 
   .hero-actions {
@@ -1571,14 +1596,6 @@ figcaption {
 }
 
 @media (max-width: 480px) {
-  .site-header-inner {
-    justify-content: flex-start;
-  }
-
-  .site-nav {
-    width: 100%;
-  }
-
   .post-browse-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -1586,6 +1603,12 @@ figcaption {
 
   .contact-card .btn-lg {
     width: 100%;
+  }
+}
+
+@media (max-width: 355px) {
+  .site-brand-text {
+    display: none;
   }
 }
 

@@ -119,6 +119,11 @@ async def analytics_middleware(request: Request, call_next):
 
     try:
         path = request.url.path
+        if path.startswith("/static/claude-design/fonts/"):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        elif path.startswith("/static/claude-design/icons/"):
+            response.headers["Cache-Control"] = "public, max-age=86400"
+
         if should_track_request(path):
             remote_ip = (
                 request.headers.get("x-real-ip")

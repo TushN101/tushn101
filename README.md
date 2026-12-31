@@ -1,38 +1,50 @@
-<div align="center">
+# Tushar Naik (`TushN101`)
 
-# Hi there, I'm Tushar Naik
+Backend developer, systems builder, and security researcher.  
+I build APIs, tooling, and observability pipelines — and occasionally break things responsibly to write up how they failed.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-tushn.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tushn.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-tusharn1x1-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/tusharn1x1)
-[![GitHub](https://img.shields.io/badge/GitHub-TushN101-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TushN101)
-
-### Backend Developer &bull; Application Security Enthusiast &bull; Systems & Tooling Builder
-
-</div>
+[Writing & Portfolio](https://tushn.vercel.app) · [GitHub](https://github.com/TushN101) · [LinkedIn](https://linkedin.com/in/tusharn1x1) · [Contact](https://tushn.vercel.app/contact)
 
 ---
 
-## Tech Stack & Tooling
+### Selected Projects
 
-<div align="left">
+- **[AMPL Maruti](https://github.com/TushN101/AMPL-Maruti)** — Inventory optimization and dead-stock clearance platform for an automotive dealership network, engineered to eliminate redundant automated reordering.  
+  `Python` · `Flask` · `JavaScript`
 
-| Domain | Technologies & Frameworks |
-|---|---|
-| **Languages** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)  |
-| **Backend & Web** | ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![REST APIs](https://img.shields.io/badge/REST_APIs-02569B?style=flat-square&logo=fastapi&logoColor=white) |
-| **Databases** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) |
-| **Cloud & DevOps** | ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) |
-| **Security & Auditing** | ![JADX](https://img.shields.io/badge/JADX-Decompiler-red?style=flat-square) ![Burp Suite](https://img.shields.io/badge/Burp_Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white) ![Semgrep](https://img.shields.io/badge/Semgrep-Static_Analysis-blueviolet?style=flat-square) ![OWASP](https://img.shields.io/badge/OWASP-Standards-000000?style=flat-square) |
+- **[APKBully](https://github.com/TushN101/APKBully)** — Automated static analysis pipeline that decompiles Android APKs with JADX and scans decompiled trees for hardcoded secrets, API tokens, and credentials.  
+  `Python` · `JADX` · `BetterLeaks`
 
-</div>
+- **[Fortify](https://github.com/TushN101/Fortify)** — Android antivirus and phishing detection engine with heuristic threat analysis and endpoint protection.  
+  `Kotlin` · `Android SDK`
 
 ---
 
-## Featured Projects
-| Title | Description | Tech Stack | Link |
-|---|---|---|---|
-| **TruePrice** | Browser extension and backend that detects artificial discount cycles and price manipulation, with a Sybil-resistant consensus algorithm for crowdsourced price checks. | JavaScript, Flask, Python, MongoDB | [View Repo](https://github.com/TushN101/TruePrice-POC) |
-| **AMPL Maruti** | Inventory optimization and dead-stock clearance platform engineered for an automotive dealership network to eliminate redundant automated reordering. | JavaScript, Python, Flask | [View Repo](https://github.com/TushN101/AMPL-Maruti) |
-| **APKBully** | Automated static analysis workflow that decompiles Android APKs with JADX and scans decompiled trees for hardcoded secrets, API tokens, and credentials. | Python, JADX, BetterLeaks | [View Repo](https://github.com/TushN101/APKBully) |
-| **Fortify** | Mobile antivirus and phishing detection engine providing heuristic threat analysis and endpoint protection for Android. | Kotlin, Android SDK | [View Repo](https://github.com/TushN101/Fortify) |
+### Selected Writing
+
+Read the full archive at [tushn.vercel.app/posts](https://tushn.vercel.app/posts).
+
+| Writeup | Topic |
+| --- | --- |
+| [Building Full-Stack Observability with Prometheus & Grafana](https://tushn.vercel.app/posts/8) | Systems & DevOps |
+| [Master API Key Exposure: Infrastructure-Wide Compromise](https://tushn.vercel.app/posts/7) | Web & APIs |
+| [Encrypted File Sharing Website Vulnerability](https://tushn.vercel.app/posts/6) | Cryptography |
+| [Critical Information Disclosure Bug in Government Site](https://tushn.vercel.app/posts/1) | CERT-In Disclosure |
+| [College Wi-Fi Security Research: MAC-Based Access Controls](https://tushn.vercel.app/posts/2) | Networking |
+| [Public Directory Exposure on Government Website](https://tushn.vercel.app/posts/5) | CERT-In Disclosure |
+
 ---
+
+### Stack & Tooling
+
+| Area | Tools |
+| --- | --- |
+| **Languages** | Python, C++, SQL, JavaScript, TypeScript |
+| **Backend & Web** | FastAPI, Flask, REST APIs |
+| **Databases** | Redis, MongoDB, SQLite |
+| **Systems & Observability** | Linux, Docker, AWS EC2, Prometheus, Grafana, Node Exporter, Git |
+| **Security & Auditing** | JADX, Burp Suite, Semgrep, OWASP |
+
+---
+
+<sub>This site runs zero client-side JavaScript — FastAPI, Jinja2, and plain CSS. If you want to discuss a project, disclosure, or writeup, reach out via [tushn.vercel.app/contact](https://tushn.vercel.app/contact).</sub>
